@@ -35,10 +35,14 @@ All captures in [`traces/`](./traces/) use standard IETF **PCAPNG** with `LINKTY
 
 ---
 
-## Companion Guides in This Repo
+## Companion Guides & CLI Tool in This Repo
 
-1. **[Wireshark 3GPP Display Filters Cheatsheet](./WIRESHARK-3GPP-FILTERS-CHEATSHEET.md)** : copy-paste filters for LTE/NR handovers, `T304` / `T310` failures, `SCGFailureInformationNR`, `UECapabilityInformation`, and 4G/5G NAS reject causes.
-2. **[Rooted Qualcomm Snapdragon Compatibility Matrix](./COMPATIBLE-SNAPDRAGON-DEVICES.md)** : tested chipsets, Android 7 to Android 16 (`16 KB` page size support), Magisk / KernelSU / APatch setup checklist, and community device reports.
+1. **[Zero-Dependency Python 3GPP `.pcapng` Inspector (`tools/inspect_3gpp_pcapng.py`)](./tools/inspect_3gpp_pcapng.py)** : inspect any exported `LINKTYPE_WIRESHARK_UPPER_PDU (252)` `.pcapng` capture from the terminal (`--json` supported, plus automatic `tshark` 3GPP decoding when Wireshark CLI is installed) and extract raw 3GPP hex PDUs ready to paste into the online decoder:
+   ```bash
+   python tools/inspect_3gpp_pcapng.py traces/
+   ```
+2. **[Wireshark 3GPP Display Filters Cheatsheet](./WIRESHARK-3GPP-FILTERS-CHEATSHEET.md)** : copy-paste filters for LTE/NR handovers, `T304` / `T310` failures, `SCGFailureInformationNR`, `UECapabilityInformation`, and 4G/5G NAS reject causes.
+3. **[Rooted Qualcomm Snapdragon Compatibility Matrix](./COMPATIBLE-SNAPDRAGON-DEVICES.md)** : tested chipsets, Android 7 to Android 16 (`16 KB` page size support), Magisk / KernelSU / APatch setup checklist, and community device reports.
 
 ---
 
