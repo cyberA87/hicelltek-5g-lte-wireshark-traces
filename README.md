@@ -51,7 +51,7 @@ All captures in [`traces/`](./traces/) use standard IETF **PCAPNG** with `LINKTY
 | **3GPP Layer 3 & Exports** | None | Proprietary log formats | **3GPP Release 18 `RRC/NAS/SIP`** on-device + zero-plugin **Wireshark `.pcapng`** (`LINKTYPE_WIRESHARK_UPPER_PDU = 252`) in Pro |
 | **Android 15 / 16 Support** | Standard APK | Varies | **Native `16 KB` page-size ELF alignment** (`Magisk`, `KernelSU`, `APatch`) |
 
-- **Google Play Store:** [HiCellTek: 5G Signal & Layer 3 (`com.hicelltek.monitor`)](https://play.google.com/store/apps/details?id=com.hicelltek.monitor&referrer=utm_source%3Dgithub_pcapng_repo%26utm_medium%3Dfooter%26utm_campaign%3Dlaunch_242)
+- **Google Play Store:** [HiCellTek: 5G Signal & Layer 3 ](https://play.google.com/store/apps/details?id=com.hicelltek.monitor&referrer=utm_source%3Dgithub_pcapng_repo%26utm_medium%3Dfooter%26utm_campaign%3Dlaunch_242)
 - **Hardware requirement:** 64-bit (`arm64-v8a`) Qualcomm Snapdragon Android smartphone (Android 7.0 to Android 16) with root access (`Magisk`, `KernelSU`, or `APatch`). Exynos, Google Tensor (Pixel 6+), and MediaTek chipsets do not expose Qualcomm modem diagnostics.
 - **Free vs Pro:** Free includes **15 cumulative minutes of live radio & Layer 3 analysis every rolling 24 hours** (`€0`, zero ads, no credit card, no auto-renewing trial trap) so you can verify your exact device and ROM on live air before ever subscribing.
 
