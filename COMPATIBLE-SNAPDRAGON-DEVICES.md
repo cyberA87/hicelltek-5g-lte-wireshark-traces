@@ -1,6 +1,6 @@
 # Rooted Qualcomm Snapdragon Compatibility Matrix
 
-**HiCellTek: 5G Signal & Layer 3** (`com.hicelltek.monitor`) interfaces directly with Qualcomm Snapdragon modem diagnostics on rooted 64-bit Android devices (`arm64-v8a`, Android 7.0 to Android 16, compiled with native **16 KB page-size alignment**).
+**HiCellTek: 5G Signal & Layer 3** interfaces directly with Qualcomm Snapdragon modem diagnostics on rooted 64-bit Android devices (`arm64-v8a`, Android 7.0 to Android 16, compiled with native **16 KB page-size alignment**).
 
 ---
 
