@@ -19,6 +19,10 @@ nr_rrc.reconfigurationWithSync_element
 lte_rrc.mobilityControlInfo_element || nr_rrc.reconfigurationWithSync_element
 ```
 
+> **Working from OSS / PC / Mac / iPhone (no rooted Snapdragon handy)?**
+> - Check multi-vendor `a3Offset` & `hysA3Offset` step scaling (`0.1 dB` Ericsson vs `0.5 dB` Nokia vs Huawei) in the free **[Event A3 Multi-Vendor Scaling Calculator](https://takwasebai.com/en/ericsson-nokia-huawei-event-a3-offset-scaling/?utm_source=github_wireshark_repo&utm_medium=cheatsheet_ho)** ([version FR](https://takwasebai.com/echelle-event-a3-ericsson-nokia-huawei/?utm_source=github_wireshark_repo&utm_medium=cheatsheet_ho_fr)).
+> - Audit RRC completion vs Xn/N2 path switch vs UPF GTP-U stalls with **[5G Handover Evidence: 12 Real Cases + Excel Register (€29)](https://takwasebai.com/en/5g-handover-evidence-12-cases/?utm_source=github_wireshark_repo&utm_medium=cheatsheet_ho_kit)**.
+
 ---
 
 ## 2. Expose the "Fake 5G Icon" (`upperLayerIndication-r15` vs Real NR SCG)
@@ -70,6 +74,13 @@ nas_5gs.mm.message_type == 0x41 || nas_5gs.mm.message_type == 0x42 || nas_5gs.mm
 # UECapabilityEnquiry & UECapabilityInformation across LTE and NR
 lte_rrc.ueCapabilityEnquiry_element || lte_rrc.ueCapabilityInformation_element || nr_rrc.ueCapabilityEnquiry_element || nr_rrc.ueCapabilityInformation_element
 ```
+
+> **Multi-Vendor OSS Carrier Aggregation & Rollback Audit Kits (Desktop / Excel / MML / MO):**
+> When `UECapabilityInformation` confirms the handset supports the CA combo yet `SCell` activation or scheduling stays near zero on the RAN side, inspect the vendor-side parameter & PM counter gates:
+> - **[Ericsson LTE SCell SINR & Deactivation Audit Kit (€19)](https://takwasebai.com/en/ericsson-lte-scell-sinr-deactivation-audit-kit/?utm_source=github_wireshark_repo&utm_medium=cheatsheet_ca)** (`sCellScheduleSinrThres`, `ReportConfigSCellA1A2`, `pmCaConfiguredDlSum` -> `pmCaScheduledDlSum`).
+> - **[Huawei LTE & 5G CA `CaMgtCfg` + High-Risk MML Audit Kit (€19)](https://takwasebai.com/en/huawei-lte-5g-ca-camgtcfg-high-risk-mml-audit-kit/?utm_source=github_wireshark_repo&utm_medium=cheatsheet_ca)** (MML parameter gates, PM counter formulas, high-risk command impact checks).
+> - **[Nokia LTE Carrier Aggregation & `LTE1894` RS De-Boosting Rollback Kit (€19)](https://takwasebai.com/en/nokia-lte-carrier-aggregation-lte1894-rs-deboosting-rollback-kit/?utm_source=github_wireshark_repo&utm_medium=cheatsheet_ca)** (`LTE1089`/`1804`/`2006` MAC `n+8 TTI` activation + `dlRsBoost` CQI/HOSR rollback checklist).
+> - **[3-Vendor Carrier Aggregation Master Pack (€39, save €18)](https://takwasebai.com/en/multi-vendor-carrier-aggregation-master-pack/?utm_source=github_wireshark_repo&utm_medium=cheatsheet_ca_bundle)** (all 3 vendor kits + EN/FR cross-vendor translation sheet).
 
 ---
 

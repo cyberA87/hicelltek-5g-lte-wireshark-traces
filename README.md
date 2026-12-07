@@ -46,6 +46,20 @@ All captures in [`traces/`](./traces/) use standard IETF **PCAPNG** with `LINKTY
 
 ---
 
+## Working on Laptop / OSS / iPhone (Without a Rooted Snapdragon)?
+
+If you audit multi-vendor RAN clusters from OSS exports on Windows/macOS or carry an iPhone/Exynos/Tensor handset, pair these UE-side `.pcapng` traces with our standalone **RAN Parameter & PM Counter Audit Kits** on [`takwasebai.com`](https://takwasebai.com/en/toolkits/?utm_source=github_wireshark_repo&utm_medium=readme_toolkits):
+
+- **Free Multi-Vendor Calculators:** [Ericsson / Nokia / Huawei Event A3 Offset Scaling](https://takwasebai.com/en/ericsson-nokia-huawei-event-a3-offset-scaling/?utm_source=github_wireshark_repo&utm_medium=readme_free_a3) &middot; [All 9 Free 4G/5G RAN Calculators](https://takwasebai.com/en/calculators/?utm_source=github_wireshark_repo&utm_medium=readme_free_calcs)
+- **Carrier Aggregation Vendor Audit Kits (`€19` each or `€39` 3-Vendor Master Pack):**
+  - [Ericsson LTE SCell SINR & Deactivation Audit Kit (`€19`)](https://takwasebai.com/en/ericsson-lte-scell-sinr-deactivation-audit-kit/?utm_source=github_wireshark_repo&utm_medium=readme_kit_ericsson)
+  - [Huawei LTE & 5G CA `CaMgtCfg` + High-Risk MML Audit Kit (`€19`)](https://takwasebai.com/en/huawei-lte-5g-ca-camgtcfg-high-risk-mml-audit-kit/?utm_source=github_wireshark_repo&utm_medium=readme_kit_huawei)
+  - [Nokia LTE CA & `LTE1894` RS De-Boosting Rollback Kit (`€19`)](https://takwasebai.com/en/nokia-lte-carrier-aggregation-lte1894-rs-deboosting-rollback-kit/?utm_source=github_wireshark_repo&utm_medium=readme_kit_nokia)
+  - [Multi-Vendor Carrier Aggregation Master Pack (`€39`)](https://takwasebai.com/en/multi-vendor-carrier-aggregation-master-pack/?utm_source=github_wireshark_repo&utm_medium=readme_kit_mvca)
+- **Handover Root-Cause Playbook:** [5G Handover Evidence: 12 Real Cases + Excel Register (`€29`)](https://takwasebai.com/en/5g-handover-evidence-12-cases/?utm_source=github_wireshark_repo&utm_medium=readme_kit_ho12)
+
+---
+
 ## Get the Android App (Free Daily Tier `€0`, True Hardware Modem Data, Zero Ads)
 
 | Capability | Consumer Signal Apps (Unrooted) | Paid-Only Root Suites | **HiCellTek: 5G Signal & Layer 3** |
