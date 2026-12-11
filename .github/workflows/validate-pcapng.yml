@@ -1,0 +1,50 @@
+name: Validate PCAPNG captures
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-pcapng-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate inspector and sample captures
+        run: |
+          python -m py_compile tools/inspect_3gpp_pcapng.py
+          python tools/inspect_3gpp_pcapng.py traces/ --json > "$RUNNER_TEMP/pcapng-report.json"
+          python - "$RUNNER_TEMP/pcapng-report.json" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          captures = sorted(Path("traces").rglob("*.pcapng"))
+          reports = json.loads(Path(sys.argv[1]).read_text())
+
+          if not captures:
+              raise SystemExit("No .pcapng captures found under traces/")
+          if len(reports) != len(captures):
+              raise SystemExit(
+                  f"Inspector reported {len(reports)} captures; found {len(captures)}"
+              )
+
+          for report in reports:
+              if report["frame_count"] == 0:
+                  raise SystemExit(f"No packets parsed from {report['file']}")
+              if 252 not in report["link_types"]:
+                  raise SystemExit(f"{report['file']} does not use link type 252")
+
+          print(f"Validated {len(reports)} PCAPNG captures")
+          PY
