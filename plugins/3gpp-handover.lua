@@ -59,8 +59,10 @@ local function has_field(names)
     for _, name in ipairs(names) do
         local field = get_field(name)
         if field then
-            local values = { field() }
-            if #values > 0 then
+            local ok, values = pcall(function()
+                return { field() }
+            end)
+            if ok and #values > 0 then
                 return true
             end
         end

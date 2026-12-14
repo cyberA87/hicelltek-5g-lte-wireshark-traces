@@ -61,8 +61,13 @@ local function get_values(names)
     for _, name in ipairs(names) do
         local field = get_field(name)
         if field then
-            for _, value in ipairs({ field() }) do
-                table.insert(result, value)
+            local ok, values = pcall(function()
+                return { field() }
+            end)
+            if ok then
+                for _, value in ipairs(values) do
+                    table.insert(result, value)
+                end
             end
         end
     end
