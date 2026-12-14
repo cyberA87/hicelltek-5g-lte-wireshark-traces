@@ -78,32 +78,86 @@ def parse_exported_pdu(packet_bytes: bytes) -> dict[str, Any]:
 
 
 def parse_pcapng_file(path: Path) -> dict[str, Any]:
-    """Read a standard PCAPNG file (little-endian SHB) and summarize 3GPP frames."""
+    """Read a standard PCAPNG file and summarize 3GPP frames."""
     raw = path.read_bytes()
     pos = 0
     total_len = len(raw)
     link_types: list[int] = []
     frames: list[dict[str, Any]] = []
+    interface_info: dict[int, dict[str, Any]] = {}
+    endian = "<"
 
-    while pos + 8 <= total_len:
-        block_type, block_len = struct.unpack_from("<II", raw, pos)
+    while pos + 12 <= total_len:
+        block_type = struct.unpack_from("<I", raw, pos)[0]
+
+        if block_type == PCAPNG_SHB:
+            if pos + 28 > total_len:
+                break
+            byte_order_magic = raw[pos + 8 : pos + 12]
+            if byte_order_magic == b"\x4d\x3c\x2b\x1a":
+                endian = "<"
+            elif byte_order_magic == b"\x1a\x2b\x3c\x4d":
+                endian = ">"
+            else:
+                break
+
+        block_len = struct.unpack_from(endian + "I", raw, pos + 4)[0]
         if block_len < 12 or pos + block_len > total_len:
             break
+
+        trailing_len = struct.unpack_from(endian + "I", raw, pos + block_len - 4)[0]
+        if trailing_len != block_len:
+            break
+
         body = raw[pos + 8 : pos + block_len - 4]
+        block_type = struct.unpack_from(endian + "I", raw, pos)[0]
 
         if block_type == PCAPNG_IDB and len(body) >= 8:
-            link_type, _reserved, _snap_len = struct.unpack_from("<HHI", body, 0)
+            link_type, _reserved, _snap_len = struct.unpack_from(endian + "HHI", body, 0)
             link_types.append(link_type)
+            interface_id = len(interface_info)
+            interface_info[interface_id] = {
+                "link_type": link_type,
+                "timestamp_units_per_second": 1_000_000.0,
+            }
+
+            option_offset = 8
+            while option_offset + 4 <= len(body):
+                option_code, option_len = struct.unpack_from(endian + "HH", body, option_offset)
+                option_offset += 4
+                if option_code == 0:
+                    break
+                if option_offset + option_len > len(body):
+                    break
+                option_value = body[option_offset : option_offset + option_len]
+                option_offset += (option_len + 3) & ~3
+                if option_code == 9 and option_value:
+                    resolution = option_value[0]
+                    if resolution & 0x80:
+                        interface_info[interface_id]["timestamp_units_per_second"] = (
+                            2.0 ** (resolution & 0x7F)
+                        )
+                    else:
+                        interface_info[interface_id]["timestamp_units_per_second"] = (
+                            10.0 ** resolution
+                        )
         elif block_type == PCAPNG_EPB and len(body) >= 20:
-            iface_id, ts_high, ts_low, cap_len, _orig_len = struct.unpack_from("<IIIII", body, 0)
+            iface_id, ts_high, ts_low, cap_len, _orig_len = struct.unpack_from(
+                endian + "IIIII", body, 0
+            )
+            if 20 + cap_len > len(body):
+                break
             pkt = body[20 : 20 + cap_len]
-            ts_us = (ts_high << 32) | ts_low
+            ts_ticks = (ts_high << 32) | ts_low
+            timestamp_units = interface_info.get(iface_id, {}).get(
+                "timestamp_units_per_second", 1_000_000.0
+            )
             meta = parse_exported_pdu(pkt)
             frames.append(
                 {
                     "index": len(frames) + 1,
                     "interface_id": iface_id,
-                    "timestamp_s": round(ts_us / 1_000_000.0, 6),
+                    "timestamp_s": round(ts_ticks / timestamp_units, 6),
                     **meta,
                 }
             )
