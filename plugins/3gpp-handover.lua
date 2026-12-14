@@ -9,17 +9,20 @@ local f_handover = ProtoField.bool(
     "hicelltek_handover.command",
     "Handover command",
     nil,
+    nil,
     "LTE mobilityControlInfo or NR reconfigurationWithSync"
 )
 local f_rlf = ProtoField.bool(
     "hicelltek_handover.radio_link_failure",
     "Radio link / re-establishment failure",
     nil,
+    nil,
     "LTE/NR re-establishment or SCG failure indication"
 )
 local f_redirect = ProtoField.bool(
     "hicelltek_handover.redirect",
     "Redirected carrier / fallback",
+    nil,
     nil,
     "LTE or NR redirectedCarrierInfo"
 )

@@ -6,11 +6,13 @@ local f_eps_reject = ProtoField.bool(
     "hicelltek_nas.eps_reject",
     "EPS EMM/ESM rejection",
     nil,
+    nil,
     "LTE NAS reject cause"
 )
 local f_5gs_reject = ProtoField.bool(
     "hicelltek_nas.5gs_reject",
     "5GS 5GMM/5GSM rejection",
+    nil,
     nil,
     "NR NAS reject cause"
 )
@@ -18,11 +20,13 @@ local f_registration = ProtoField.bool(
     "hicelltek_nas.registration",
     "5GS registration message",
     nil,
+    nil,
     "5GS registration request, accept, or reject"
 )
 local f_attach = ProtoField.bool(
     "hicelltek_nas.attach",
     "EPS attach message",
+    nil,
     nil,
     "EPS attach request or result"
 )
